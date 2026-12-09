@@ -18,7 +18,7 @@ small **Google Apps Script** web app that runs under the Training Director's Goo
    - **Pass**: confetti, an animated score, an on-screen certificate and a PDF download.
    - **Fail**: a calm, encouraging screen.
    - **Both**: a full, filterable answer review.
-   - **Email**: one email (CC mhmd@rafaah.ai) with the score and a full review table. Students who pass also get the certificate PDF attached.
+   - **Email**: one email (CC my email) with the score and a full review table. Students who pass also get the certificate PDF attached.
 
 ---
 
