@@ -2,7 +2,7 @@
 
 A static, Arabic (RTL), fully responsive web app for the final exam of the **RAFAAH Financial Coach Program** (Cohort 02).
 There is no sign-in and no database. The site is plain HTML/CSS/JS served by **GitHub Pages**. Grading and email are handled by a
-small **Google Apps Script** web app that runs under the Training Director's Google Workspace account (mhmd@rafaah.ai).
+small **Google Apps Script** web app that runs under the Training Director's Google Workspace account.
 
 **What students go through:**
 
