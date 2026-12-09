@@ -642,7 +642,14 @@
       es.innerHTML = icon('i-mail') + '<p>' + (passed
         ? 'أرسلنا النتيجة ومراجعة الإجابات <b>وشهادتك (PDF)</b> إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ.'
         : 'أرسلنا نتيجتك ومراجعة كاملة للإجابات إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ.') +
-        ' إن لم تجد الرسالة خلال دقائق، تحقّق من مجلد الرسائل غير المرغوب فيها.</p>';
+        '</p>';
+      var sp = $('spamAlert');
+      if (sp) sp.remove();
+      es.insertAdjacentHTML('afterend',
+        '<div class="spam-alert" id="spamAlert" role="note">' + icon('i-alert') +
+        '<div><p class="spam-alert__title">مهم: تحقّق من مجلد الرسائل غير المرغوب فيها (Spam / Junk)</p>' +
+        '<p>قد تصل رسالة رفاهـ' + (passed ? ' وشهادتك' : '') + ' إلى مجلد <b>Spam</b> أو <b>Junk</b> بدلًا من صندوق الوارد. ' +
+        'إن لم تجدها في صندوق الوارد خلال دقائق، افتح مجلد الرسائل غير المرغوب فيها، ثم اضغط <b>«ليست رسالة غير مرغوب فيها» (Not spam)</b> لنقلها إلى صندوق الوارد.</p></div></div>');
       if (passed && data.certificateAttached === false) {
         es.innerHTML += '';
       }
