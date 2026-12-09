@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الاختبار النهائي | برنامج رفاهـ للمستشار المالي</title>
+  <meta name="description" content="الاختبار النهائي لبرنامج رفاهـ للمستشار المالي - RAFAAH Financial Coach Program">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#003D27">
+  <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="phase-name">
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#B8862F"/><stop offset=".45" stop-color="#EBCB80"/>
+        <stop offset=".65" stop-color="#D8A649"/><stop offset="1" stop-color="#A97C2F"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 0h10.5l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 000-2.8l-.4-.4a2 2 0 00-2.8 0L5 15.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.7 5.7l12.6 12.6" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" fill="currentColor"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 5-8 8.5s8 4 8 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4L3.5 11l7 2.5L13 20.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- ============ Brand header (pre-exam & results) ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <span class="wordmark" dir="ltr" lang="en">RAFAAH<span>.ai</span></span>
+      <span class="site-header__crumb">الاختبار النهائي<span class="crumb-long"> <span aria-hidden="true">/</span> برنامج رفاهـ للمستشار المالي</span></span>
+    </div>
+  </header>
+
+  <!-- ============ Exam top bar (sticky) ============ -->
+  <div class="exam-bar" id="examBar" hidden>
+    <div class="exam-bar__inner">
+      <div class="exam-bar__group">
+        <span class="wordmark wordmark--light" dir="ltr" lang="en">RAFAAH<span>.ai</span></span>
+        <span class="level-badge" id="levelBadge" title="مستوى التقدّم">
+          <svg class="level-badge__icon" aria-hidden="true"><use href="#i-star"/></svg>
+          <span id="levelText">المستوى 1</span>
+        </span>
+      </div>
+      <div class="exam-bar__counter" aria-live="polite">
+        أُجيب على <b id="answeredCount">0</b> من <b id="totalCount">50</b>
+      </div>
+      <div class="exam-bar__group exam-bar__group--end">
+        <div class="timer" id="timer" role="timer" aria-label="الوقت المتبقي">
+          <svg aria-hidden="true"><use href="#i-clock"/></svg>
+          <span id="timerText" dir="ltr">90:00</span>
+        </div>
+        <button class="icon-btn icon-btn--light" id="openNavigator" type="button" aria-haspopup="dialog" aria-controls="navigator" aria-label="خريطة الأسئلة">
+          <svg aria-hidden="true"><use href="#i-grid"/></svg><span class="icon-btn__text">الأسئلة</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="نسبة الأسئلة المُجاب عنها" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="progress">
+      <div class="progress__fill" id="progressFill"><span class="progress__glow"></span></div>
+      <span class="progress__tick" style="--at:25%"></span><span class="progress__tick" style="--at:50%"></span><span class="progress__tick" style="--at:75%"></span>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="config-warning" id="configWarning" role="alert" hidden>
+      <svg aria-hidden="true"><use href="#i-alert"/></svg>
+      <div><b>الاختبار غير مُفعَّل بعد.</b> لم يتم ربط خدمة التصحيح (APPS_SCRIPT_URL في ملف config.js). يُرجى التواصل مع رفاهـ.</div>
+    </div>
+
+    <!-- ===================== 1. NAME ===================== -->
+    <section class="screen" id="screen-name" data-screen="name" aria-labelledby="nameTitle">
+      <div class="hero">
+        <img class="hero__logo" src="assets/img/rafaah-logo-256.png" width="128" height="128" alt="شعار رفاهـ RAFAAH">
+        <p class="eyebrow" dir="ltr" lang="en">FINAL EXAM · COHORT 02</p>
+        <h1 class="hero__title">الاختبار النهائي<span>برنامج رفاهـ للمستشار المالي</span></h1>
+        <span class="rule rule--center" aria-hidden="true"></span>
+      </div>
+
+      <ol class="stepper" aria-label="خطوات ما قبل الاختبار">
+        <li class="is-current" aria-current="step"><span>1</span>الاسم</li>
+        <li><span>2</span>البريد</li>
+        <li><span>3</span>التعليمات</li>
+      </ol>
+
+      <form class="card" id="nameForm" novalidate>
+        <p class="eyebrow" dir="ltr" lang="en">STEP 01 · YOUR NAME</p>
+        <h2 class="card__title" id="nameTitle">اسمك كما سيظهر على الشهادة</h2>
+        <p class="muted">الشهادة صادرة باللغة الإنجليزية، لذا اكتب اسمك <b>بالأحرف الإنجليزية (اللاتينية)</b>.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="firstName">الاسم الأول <span class="label-en" dir="ltr" lang="en">First name</span></label>
+            <input id="firstName" name="firstName" type="text" dir="ltr" lang="en" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="e.g. Sara" required aria-describedby="firstNameError">
+            <p class="field__error" id="firstNameError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="lastName">اسم العائلة <span class="label-en" dir="ltr" lang="en">Last name</span></label>
+            <input id="lastName" name="lastName" type="text" dir="ltr" lang="en" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="e.g. Al-Mansour" required aria-describedby="lastNameError">
+            <p class="field__error" id="lastNameError" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="name-preview" aria-live="polite">
+          <p class="name-preview__label"><span>هكذا سيظهر اسمك على الشهادة تمامًا</span>
+            <span class="name-preview__en" dir="ltr" lang="en">This is exactly how your name will appear on your certificate</span></p>
+          <div class="name-preview__name" id="namePreview" dir="ltr" lang="en" data-empty="true">Your Name</div>
+          <span class="name-preview__rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="case-suggest" id="caseSuggest" hidden>
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span>عادةً تُكتب الأسماء بحرف كبير في بدايتها. هل تقصد:</span>
+          <button type="button" class="link-btn" id="caseSuggestBtn" dir="ltr" lang="en"></button>
+        </p>
+
+        <div class="callout callout--gold" role="note">
+          <svg class="callout__icon" aria-hidden="true"><use href="#i-pen"/></svg>
+          <div>
+            <p class="callout__title">راجع تهجئة اسمك بعناية</p>
+            <p>سيُطبع اسمك على شهادة الإتمام <b>حرفيًا كما يظهر في المعاينة أعلاه</b>، بما في ذلك الأحرف الكبيرة والمسافات. لا يمكن تعديل الاسم بعد إصدار الشهادة.</p>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="nameConfirm" required aria-describedby="nameConfirmError">
+          <span class="check__box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span>راجعتُ تهجئة اسمي، وأؤكد أنه صحيح تمامًا كما سيظهر على الشهادة.</span>
+        </label>
+        <p class="field__error" id="nameConfirmError" aria-live="polite"></p>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="submit">متابعة<svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== 2. EMAIL ===================== -->
+    <section class="screen" id="screen-email" data-screen="email" aria-labelledby="emailTitle" hidden>
+      <ol class="stepper" aria-label="خطوات ما قبل الاختبار">
+        <li class="is-done"><span>1</span>الاسم</li>
+        <li class="is-current" aria-current="step"><span>2</span>البريد</li>
+        <li><span>3</span>التعليمات</li>
+      </ol>
+      <form class="card" id="emailForm" novalidate>
+        <p class="eyebrow" dir="ltr" lang="en">STEP 02 · EMAIL</p>
+        <h2 class="card__title" id="emailTitle">إلى أين نرسل نتيجتك وشهادتك؟</h2>
+        <p class="muted">ستصلك رسالة واحدة تتضمن درجتك ومراجعة كاملة لإجاباتك، ومعها الشهادة عند النجاح.</p>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" dir="ltr" lang="en" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" maxlength="254" placeholder="name@example.com" required aria-describedby="emailError">
+          <p class="field__error" id="emailError" aria-live="polite"></p>
+          <p class="field__hint" id="emailTypo" hidden></p>
+        </div>
+        <div class="field">
+          <label for="emailConfirm">تأكيد البريد الإلكتروني</label>
+          <input id="emailConfirm" name="emailConfirm" type="email" dir="ltr" lang="en" inputmode="email" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="254" placeholder="أعد كتابة البريد الإلكتروني" required aria-describedby="emailConfirmError">
+          <p class="field__error" id="emailConfirmError" aria-live="polite"></p>
+        </div>
+
+        <div class="callout callout--warn" role="note">
+          <svg class="callout__icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div>
+            <p class="callout__title">تنبيه مهم قبل المتابعة</p>
+            <ul class="callout__list">
+              <li>ستُرسل الشهادة والنتيجة إلى <b>هذا البريد فقط</b>.</li>
+              <li><b>لن نتحقق</b> من صحة البريد الإلكتروني الذي تكتبه.</li>
+              <li><b>لا يمكننا إعادة إرسال الشهادة</b> إذا كان البريد غير صحيح.</li>
+            </ul>
+            <p class="email-echo">سنرسل إلى: <bdi class="email-echo__value" id="emailEcho" dir="ltr">—</bdi></p>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="emailAck" required aria-describedby="emailAckError">
+          <span class="check__box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span>أقرّ بأن البريد الإلكتروني صحيح، وأفهم أن الشهادة لن يُعاد إرسالها إذا كان خاطئًا.</span>
+        </label>
+        <p class="field__error" id="emailAckError" aria-live="polite"></p>
+
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" type="button" data-go="name"><svg aria-hidden="true"><use href="#i-chev-right"/></svg>رجوع</button>
+          <button class="btn btn--primary" type="submit">متابعة<svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== 3. INSTRUCTIONS ===================== -->
+    <section class="screen" id="screen-instructions" data-screen="instructions" aria-labelledby="instTitle" hidden>
+      <ol class="stepper" aria-label="خطوات ما قبل الاختبار">
+        <li class="is-done"><span>1</span>الاسم</li>
+        <li class="is-done"><span>2</span>البريد</li>
+        <li class="is-current" aria-current="step"><span>3</span>التعليمات</li>
+      </ol>
+      <form class="card" id="instForm" novalidate>
+        <p class="eyebrow" dir="ltr" lang="en">STEP 03 · INSTRUCTIONS</p>
+        <h2 class="card__title" id="instTitle">تعليمات الاختبار</h2>
+
+        <div class="who">
+          <div><span class="who__label">المتدرّب</span><bdi class="who__value who__value--name" id="whoName" dir="ltr"></bdi></div>
+          <div><span class="who__label">البريد</span><bdi class="who__value" id="whoEmail" dir="ltr"></bdi></div>
+          <button type="button" class="link-btn" data-go="name">تعديل البيانات</button>
+        </div>
+
+        <ul class="facts" aria-label="ملخص الاختبار">
+          <li><b dir="ltr">50</b><span>سؤال اختيار من متعدد</span></li>
+          <li><b dir="ltr">100</b><span>الدرجة الكلية<br><small>درجتان لكل سؤال</small></span></li>
+          <li><b dir="ltr">70+</b><span>درجة النجاح<br><small>70 فأكثر</small></span></li>
+          <li><b dir="ltr">90</b><span>دقيقة كحد أقصى</span></li>
+        </ul>
+
+        <ul class="rules">
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>يجب الإجابة عن <b>جميع الأسئلة في جلسة واحدة</b>، ومدة الاختبار <b>90 دقيقة</b> تبدأ فور الضغط على «ابدأ الاختبار».</span></li>
+          <li><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>إذا <b>انتهى الوقت</b> أو <b>أُغلقت الصفحة أو حُدِّثت</b>، تُفقد الإجابات ويجب <b>إعادة الاختبار من البداية</b>.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-grid"/></svg><span>يمكنك التنقل بين الأسئلة وتغيير إجاباتك وتعليم أي سؤال للمراجعة قبل التسليم. لن تظهر الإجابات الصحيحة أثناء الاختبار.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-send"/></svg><span>لا يمكن التسليم إلا بعد الإجابة عن الأسئلة الخمسين. بعد التسليم تظهر نتيجتك فورًا وتُرسل إلى بريدك.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-case"/></svg><span>تتضمن الأسئلة ثلاث دراسات حالة؛ تظهر تفاصيل كل حالة أعلى أسئلتها.</span></li>
+        </ul>
+
+        <div class="ai-ban" role="note">
+          <svg class="ai-ban__icon" aria-hidden="true"><use href="#i-ban"/></svg>
+          <div>
+            <p class="ai-ban__title">يُمنع منعًا باتًّا استخدام الذكاء الاصطناعي</p>
+            <p class="ai-ban__text"><b>لا يُسمح باستخدام أي أداة ذكاء اصطناعي</b> مثل <bdi dir="ltr">ChatGPT</bdi> أو <bdi dir="ltr">Claude</bdi> أو <bdi dir="ltr">Gemini</bdi> أو <bdi dir="ltr">Copilot</bdi> أو غيرها أثناء الاختبار. هذا الاختبار يقيس فهمك أنت.</p>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="instAgree" required aria-describedby="instAgreeError">
+          <span class="check__box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+          <span>قرأتُ التعليمات وأوافق عليها، وأتعهّد بأداء الاختبار بنفسي <b>دون استخدام أي أداة ذكاء اصطناعي</b>.</span>
+        </label>
+        <p class="field__error" id="instAgreeError" aria-live="polite"></p>
+
+        <div class="actions actions--split">
+          <button class="btn btn--ghost" type="button" data-go="email"><svg aria-hidden="true"><use href="#i-chev-right"/></svg>رجوع</button>
+          <button class="btn btn--gold" type="submit" id="startBtn">ابدأ الاختبار<svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== 4. EXAM ===================== -->
+    <section class="screen screen--exam" id="screen-exam" data-screen="exam" aria-label="الاختبار" hidden>
+      <article class="q-card" id="qCard" aria-live="off">
+        <!-- rendered by app.js -->
+      </article>
+
+      <nav class="q-nav" aria-label="التنقل بين الأسئلة">
+        <button class="btn btn--ghost" type="button" id="prevBtn"><svg aria-hidden="true"><use href="#i-chev-right"/></svg>السابق</button>
+        <button class="btn btn--outline-gold" type="button" id="submitOpenBtn">تسليم</button>
+        <button class="btn btn--primary" type="button" id="nextBtn">التالي<svg aria-hidden="true"><use href="#i-chev-left"/></svg></button>
+      </nav>
+      <p class="kbd-hint" aria-hidden="true">لوحة المفاتيح: <kbd>1</kbd>–<kbd>4</kbd> لاختيار الإجابة · <kbd>←</kbd> التالي · <kbd>→</kbd> السابق</p>
+    </section>
+
+    <!-- ===================== SUBMITTING ===================== -->
+    <section class="screen" id="screen-submitting" data-screen="submitting" aria-labelledby="subTitle" hidden>
+      <div class="card card--center">
+        <div class="loader" aria-hidden="true"><img src="assets/img/rafaah-logo-256.png" alt="" width="96" height="96"><span class="loader__ring"></span></div>
+        <h2 class="card__title" id="subTitle">جارٍ تسليم إجاباتك…</h2>
+        <p class="muted">لا تغلق الصفحة. قد يستغرق ذلك بضع ثوانٍ.</p>
+        <ol class="sub-steps" id="subSteps">
+          <li data-step="1">إعداد الشهادة</li>
+          <li data-step="2">تصحيح الإجابات</li>
+          <li data-step="3">إرسال النتيجة إلى بريدك</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== SUBMIT ERROR ===================== -->
+    <section class="screen" id="screen-error" data-screen="error" aria-labelledby="errTitle" hidden>
+      <div class="card card--center">
+        <div class="round-icon round-icon--warn" aria-hidden="true"><svg><use href="#i-alert"/></svg></div>
+        <h2 class="card__title" id="errTitle">تعذّر إرسال إجاباتك</h2>
+        <p id="errMessage">يبدو أن هناك مشكلة في الاتصال بالإنترنت.</p>
+        <p class="muted">إجاباتك محفوظة في هذه الصفحة. <b>لا تغلقها ولا تحدّثها</b>، وتأكد من اتصالك ثم أعد المحاولة.</p>
+        <div class="actions actions--center">
+          <button class="btn btn--primary" type="button" id="retryBtn"><svg aria-hidden="true"><use href="#i-refresh"/></svg>إعادة المحاولة</button>
+        </div>
+        <p class="muted small">إذا استمرت المشكلة، تواصل مع رفاهـ: <a href="mailto:mhmd@rafaah.ai" dir="ltr" class="contact-link">mhmd@rafaah.ai</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== TIMEOUT ===================== -->
+    <section class="screen" id="screen-timeout" data-screen="timeout" aria-labelledby="toTitle" hidden>
+      <div class="card card--center">
+        <div class="round-icon" aria-hidden="true"><svg><use href="#i-hourglass"/></svg></div>
+        <p class="eyebrow" dir="ltr" lang="en">TIME IS UP</p>
+        <h2 class="card__title" id="toTitle">انتهى وقت الاختبار</h2>
+        <p id="toMessage">انتهت مدة الاختبار (90 دقيقة) قبل تسليم الإجابات. وفقًا للتعليمات، يجب إعادة الاختبار من البداية في جلسة جديدة.</p>
+        <p class="muted">لم تُحفظ أي إجابات من هذه المحاولة.</p>
+        <div class="actions actions--center">
+          <button class="btn btn--primary" type="button" id="restartBtn"><svg aria-hidden="true"><use href="#i-refresh"/></svg>إعادة الاختبار من البداية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section class="screen screen--wide" id="screen-results" data-screen="results" aria-labelledby="resTitle" hidden>
+      <div class="result-hero" id="resultHero">
+        <div class="score-ring" id="scoreRing" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle class="score-ring__track" cx="60" cy="60" r="52"/><circle class="score-ring__bar" id="scoreRingBar" cx="60" cy="60" r="52"/></svg>
+          <div class="score-ring__value"><b id="scoreValue" dir="ltr">0</b><span dir="ltr">/ 100</span></div>
+        </div>
+        <div class="result-hero__text">
+          <p class="eyebrow" dir="ltr" lang="en" id="resEyebrow">RESULT</p>
+          <h1 class="result-hero__title" id="resTitle"></h1>
+          <p class="result-hero__lead" id="resLead"></p>
+          <ul class="result-stats" id="resStats"></ul>
+        </div>
+      </div>
+
+      <div class="email-status" id="emailStatus" role="status"></div>
+
+      <div class="cert-panel" id="certPanel" hidden>
+        <div class="cert-panel__head">
+          <div>
+            <p class="eyebrow" dir="ltr" lang="en">CERTIFICATE OF COMPLETION</p>
+            <h2 class="section-title">شهادتك</h2>
+          </div>
+          <button class="btn btn--gold" type="button" id="downloadCertBtn"><svg aria-hidden="true"><use href="#i-download"/></svg>تحميل الشهادة (PDF)</button>
+        </div>
+        <div class="cert-preview" id="certPreview"></div>
+      </div>
+
+      <section class="review" aria-labelledby="reviewTitle">
+        <div class="review__head">
+          <div>
+            <p class="eyebrow" dir="ltr" lang="en">ANSWER REVIEW</p>
+            <h2 class="section-title" id="reviewTitle">مراجعة الإجابات</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="تصفية المراجعة">
+            <button role="tab" type="button" aria-selected="true" data-filter="all">الكل <span id="cntAll">50</span></button>
+            <button role="tab" type="button" aria-selected="false" data-filter="wrong">الخاطئة <span id="cntWrong">0</span></button>
+            <button role="tab" type="button" aria-selected="false" data-filter="right">الصحيحة <span id="cntRight">0</span></button>
+          </div>
+        </div>
+        <ol class="review__list" id="reviewList"></ol>
+        <p class="review__empty" id="reviewEmpty" hidden>لا توجد أسئلة في هذا التصنيف.</p>
+      </section>
+
+      <p class="results-foot muted">للاستفسار: <a href="mailto:mhmd@rafaah.ai" dir="ltr" class="contact-link">mhmd@rafaah.ai</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <span dir="ltr" lang="en">© RAFAAH.ai · Financial Coach Program</span>
+  </footer>
+
+  <!-- ============ Navigator drawer ============ -->
+  <dialog class="drawer" id="navigator" aria-labelledby="navTitle">
+    <div class="drawer__head">
+      <h2 id="navTitle">خريطة الأسئلة</h2>
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ul class="legend">
+      <li><span class="chip chip--answered"></span>مُجاب</li>
+      <li><span class="chip"></span>غير مُجاب</li>
+      <li><span class="chip chip--flag"></span>للمراجعة</li>
+      <li><span class="chip chip--current"></span>الحالي</li>
+    </ul>
+    <div class="nav-grid" id="navGrid" role="list"></div>
+    <div class="drawer__foot">
+      <p><b id="navAnswered">0</b> من 50 مُجاب</p>
+      <button class="btn btn--gold btn--block" type="button" id="navSubmitBtn">تسليم الاختبار</button>
+    </div>
+  </dialog>
+
+  <!-- ============ Missing answers modal ============ -->
+  <dialog class="modal" id="missingModal" aria-labelledby="missTitle">
+    <div class="round-icon round-icon--sm" aria-hidden="true"><svg><use href="#i-info"/></svg></div>
+    <h2 id="missTitle">لم تكتمل الإجابات بعد</h2>
+    <p id="missText"></p>
+    <div class="missing-chips" id="missChips"></div>
+    <div class="actions actions--center">
+      <button class="btn btn--primary" type="button" data-close>متابعة الإجابة</button>
+    </div>
+  </dialog>
+
+  <!-- ============ Confirm submit modal ============ -->
+  <dialog class="modal" id="confirmModal" aria-labelledby="confTitle">
+    <div class="round-icon round-icon--sm round-icon--gold" aria-hidden="true"><svg><use href="#i-send"/></svg></div>
+    <h2 id="confTitle">هل أنت مستعد للتسليم؟</h2>
+    <p>أجبتَ عن الأسئلة الخمسين. بعد التسليم <b>لا يمكن تعديل الإجابات</b>.</p>
+    <p class="muted small" id="confFlagNote" hidden></p>
+    <p class="muted small">ستظهر نتيجتك فورًا، وتُرسل إلى <bdi dir="ltr" id="confEmail"></bdi> مع نسخة إلى رفاهـ.</p>
+    <div class="actions actions--center">
+      <button class="btn btn--ghost" type="button" data-close>العودة للمراجعة</button>
+      <button class="btn btn--gold" type="button" id="confirmSubmitBtn">نعم، سلّم الآن</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="certHost" class="cert-host" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/vendor/canvas-confetti-1.9.3.js" defer></script>
+  <script src="assets/vendor/html2canvas-1.4.1.min.js" defer></script>
+  <script src="assets/vendor/jspdf-2.5.2.umd.min.js" defer></script>
+  <script src="assets/js/certificate.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

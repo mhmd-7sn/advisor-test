@@ -1,0 +1,22 @@
+# ---- PRIVATE: the answer key must never be committed (public repo) ----
+apps-script/AnswerKey.gs
+AnswerKey.gs
+*AnswerKey*.gs
+exam-master.json
+
+# ---- Developer-only tools, mocks, test output ----
+dev/
+screenshots/
+samples/
+*.zip
+
+# ---- Tooling ----
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.vscode/
+.idea/
