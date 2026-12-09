@@ -1,5 +1,5 @@
 {
-  "timeZone": "Asia/Riyadh",
+  "timeZone": "Asia/Dubai",
   "dependencies": {},
   "exceptionLogging": "STACKDRIVER",
   "runtimeVersion": "V8",

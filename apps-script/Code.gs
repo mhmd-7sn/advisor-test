@@ -26,7 +26,7 @@ var CONFIG = {
   TIME_LIMIT_MINUTES: 90,            // keep in sync with site/config.js
   TIME_GRACE_MINUTES: 5,             // tolerance for slow networks
   ENFORCE_TIME_LIMIT: true,          // reject submissions that took longer than limit + grace
-  LOGO_URL: '',                      // optional: full https URL of the hosted logo, e.g.
+  LOGO_URL: 'https://mhmd-7sn.github.io/advisor-test/assets/img/rafaah-logo-256.png',                      // optional: full https URL of the hosted logo, e.g.
                                      // https://exam.rafaah.ai/assets/img/rafaah-logo-256.png
   MAX_PDF_BYTES: 4 * 1024 * 1024,    // safety cap for the certificate attachment
   DEDUPE_SECONDS: 6 * 60 * 60        // a re-sent submission (same certificate ID) is not emailed twice
