@@ -514,7 +514,12 @@
       $('confirmModal').close();
       submitExam();
     });
-    $('retryBtn').addEventListener('click', function () { sendToServer(); });
+    $('retryBtn').addEventListener('click', function () {
+      if (state.submitting) return;
+      show('submitting', { noFocus: true });
+      setSubStep(1);
+      ensureCertificate().then(function () { sendToServer(); });
+    });
     $('restartBtn').addEventListener('click', restartAll);
   }
 
@@ -525,14 +530,41 @@
     });
   }
 
+  // The certificate is drawn in the browser (html2canvas + jsPDF). Phones (especially iPhone Safari)
+  // can fail or stall on a large canvas, so try a few times at decreasing resolution, each with a
+  // time limit, and remember what went wrong so the grader can log it.
+  var CERT_ATTEMPTS = [2, 1.5, 1];
+  var CERT_ATTEMPT_MS = 25000;
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('timed out after ' + Math.round(ms / 1000) + 's')); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   function ensureCertificate() {
     if (state.certificate) return Promise.resolve(state.certificate);
     if (!state.certPromise) {
       var now = new Date(state.submittedAt || Date.now());
       if (!state.certificateId) state.certificateId = window.RafaahCertificate ? window.RafaahCertificate.makeId(now) : '';
-      state.certPromise = (window.RafaahCertificate
-        ? window.RafaahCertificate.generate({ firstName: state.firstName, lastName: state.lastName, certificateId: state.certificateId, date: now })
-        : Promise.reject(new Error('certificate module missing')))
+      if (!state.certErrors) state.certErrors = [];
+      var attempt = function (i) {
+        if (!window.RafaahCertificate) return Promise.reject(new Error('certificate module missing'));
+        var scale = CERT_ATTEMPTS[i];
+        return withTimeout(window.RafaahCertificate.generate({
+          firstName: state.firstName, lastName: state.lastName, certificateId: state.certificateId, date: now, scale: scale
+        }), CERT_ATTEMPT_MS).then(function (c) {
+          if (!c || !c.base64 || c.base64.indexOf('JVBER') !== 0) throw new Error('empty PDF');
+          c.scale = scale;
+          return c;
+        }).catch(function (err) {
+          state.certErrors.push('x' + scale + ': ' + ((err && err.message) || String(err)).slice(0, 80));
+          if (i + 1 < CERT_ATTEMPTS.length) return attempt(i + 1);
+          throw err;
+        });
+      };
+      state.certPromise = attempt(0)
         .then(function (c) { state.certificate = c; return c; })
         .catch(function (err) { console.warn('Certificate generation failed', err); state.certPromise = null; return null; });
     }
@@ -566,7 +598,12 @@
       firstName: state.firstName, lastName: state.lastName, email: state.email,
       answers: state.answers.slice(), startedAt: state.startedAt, submittedAt: state.submittedAt,
       certificateId: state.certificateId,
-      certificatePdfBase64: state.certificate ? state.certificate.base64 : ''
+      certificatePdfBase64: state.certificate ? state.certificate.base64 : '',
+      client: {
+        certError: (state.certErrors || []).join(' | ').slice(0, 300),
+        ua: String(navigator.userAgent || '').slice(0, 220),
+        certBytes: state.certificate ? state.certificate.sizeBytes : 0
+      }
     };
     var ctrl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, (CFG.REQUEST_TIMEOUT_SECONDS || 90) * 1000);
@@ -640,7 +677,9 @@
     if (data.emailSent) {
       es.className = 'email-status';
       es.innerHTML = icon('i-mail') + '<p>' + (passed
-        ? 'أرسلنا النتيجة ومراجعة الإجابات <b>وشهادتك (PDF)</b> إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ.'
+        ? (data.certificateAttached === false
+          ? 'أرسلنا النتيجة ومراجعة الإجابات إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ، لكن <b>لم نتمكن من إرفاق الشهادة</b> بها. استخدم زر «أرسل الشهادة إلى بريدي» في قسم الشهادة أدناه، أو حمّلها مباشرة.'
+          : 'أرسلنا النتيجة ومراجعة الإجابات <b>وشهادتك (PDF)</b> إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ.')
         : 'أرسلنا نتيجتك ومراجعة كاملة للإجابات إلى <bdi dir="ltr">' + esc(state.email) + '</bdi> مع نسخة إلى رفاهـ.') +
         '</p>';
       var sp = $('spamAlert');
@@ -678,14 +717,51 @@
       prev.innerHTML = '<img src="' + state.certificate.previewUrl + '" alt="شهادة إتمام برنامج رفاهـ للمستشار المالي باسم ' + esc(state.firstName + ' ' + state.lastName) + '">';
       prev.classList.add('is-reveal');
       btn.disabled = false;
+      renderResendCertificate();
     } else {
       prev.innerHTML = '<div class="cert-missing">جارٍ إعداد الشهادة…</div>';
       btn.disabled = true;
       ensureCertificate().then(function (c) {
         if (c) renderCertificatePanel();
-        else prev.innerHTML = '<div class="cert-missing">تعذّر إنشاء الشهادة على هذا الجهاز. يُرجى التواصل مع رفاهـ على ' + esc(CFG.CONTACT_EMAIL || '') + '.</div>';
+        else prev.innerHTML = '<div class="cert-missing">تعذّر إنشاء الشهادة على هذا الجهاز. تم إبلاغ فريق رفاهـ وستصلك الشهادة بالبريد. للاستفسار: ' + esc(CFG.CONTACT_EMAIL || '') + '</div>';
       });
     }
+  }
+
+  // Shown only when the result email went out without the certificate but the browser has it now.
+  function renderResendCertificate() {
+    var box = $('certResend');
+    var r = state.result;
+    if (!box) return;
+    if (!(r && r.passed && r.emailSent && r.certificatePending && state.certificate)) { box.hidden = true; return; }
+    box.hidden = false;
+    if (state.certResent) return;
+    var b = $('resendCertBtn'), st = $('resendCertStatus');
+    b.disabled = false;
+    b.onclick = function () {
+      b.disabled = true;
+      st.className = 'cert-resend__status';
+      st.textContent = 'جارٍ إرسال الشهادة…';
+      fetch(CFG.APPS_SCRIPT_URL, {
+        method: 'POST', redirect: 'follow', cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'resendCertificate', certificateId: state.certificateId, certificatePdfBase64: state.certificate.base64 })
+      }).then(function (res) { return res.json(); }).then(function (d) {
+        if (d && d.ok && d.emailSent) {
+          state.certResent = true;
+          st.className = 'cert-resend__status is-ok';
+          st.innerHTML = 'تم إرسال الشهادة إلى <bdi dir="ltr">' + esc(state.email) + '</bdi>. تحقّق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها <bdi dir="ltr">(Spam / Junk)</bdi>.';
+        } else {
+          b.disabled = false;
+          st.className = 'cert-resend__status is-error';
+          st.textContent = (d && d.message) || 'تعذّر إرسال الشهادة. حاول مرة أخرى.';
+        }
+      }).catch(function () {
+        b.disabled = false;
+        st.className = 'cert-resend__status is-error';
+        st.textContent = 'تعذّر الاتصال. تحقّق من الإنترنت وحاول مرة أخرى.';
+      });
+    };
   }
 
   function downloadCertificate() {

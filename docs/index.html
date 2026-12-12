@@ -342,6 +342,11 @@
           </div>
           <button class="btn btn--gold" type="button" id="downloadCertBtn"><svg aria-hidden="true"><use href="#i-download"/></svg>تحميل الشهادة (PDF)</button>
         </div>
+        <div class="cert-resend" id="certResend" hidden>
+          <p>لم تُرفق الشهادة برسالة النتيجة. اضغط الزر لإرسالها إلى بريدك الآن.</p>
+          <button class="btn btn--primary" type="button" id="resendCertBtn"><svg aria-hidden="true"><use href="#i-send"/></svg>أرسل الشهادة إلى بريدي</button>
+          <p class="cert-resend__status" id="resendCertStatus" role="status" aria-live="polite"></p>
+        </div>
         <div class="cert-preview" id="certPreview"></div>
       </div>
 

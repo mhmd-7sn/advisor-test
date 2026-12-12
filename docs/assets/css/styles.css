@@ -606,6 +606,12 @@ dialog::backdrop { background: rgba(0, 25, 16, .45); backdrop-filter: blur(2px);
 .cert-preview img { display: block; width: 100%; height: auto; }
 .cert-preview.is-reveal { animation: certReveal 1s var(--ease) both .4s; }
 @keyframes certReveal { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+.cert-resend { margin: 0 0 18px; padding: 16px 18px; border-radius: 14px; background: var(--gold-soft); border: 1px solid #E6CF9C; }
+.cert-resend p { margin: 0 0 10px; }
+.cert-resend__status { margin: 10px 0 0 !important; font-size: 14px; }
+.cert-resend__status:empty { display: none; }
+.cert-resend__status.is-ok { color: var(--emerald); font-weight: 600; }
+.cert-resend__status.is-error { color: var(--wrong); }
 .cert-missing { padding: 30px; text-align: center; color: var(--muted); }
 
 .review { margin-top: 30px; }

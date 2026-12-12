@@ -162,7 +162,7 @@
     return waitFonts(fullName).then(function () { return waitImages(built.root); }).then(function () {
       fitName(built.name);
       return window.html2canvas(built.root, {
-        scale: 2, backgroundColor: '#FDFCF8', useCORS: true, logging: false,
+        scale: opts.scale || 2, backgroundColor: '#FDFCF8', useCORS: true, logging: false,
         width: W, height: H, windowWidth: 1440, windowHeight: 900, scrollX: 0, scrollY: 0,
         onclone: function (doc) {
           var h = doc.getElementById('certHost');
@@ -185,7 +185,7 @@
         pdf.text(fullName + ' - ' + opts.certificateId, 20, 205, { renderingMode: 'invisible' });
       } catch (e) { /* optional */ }
       var blob = pdf.output('blob');
-      host.innerHTML = '';
+      if (built.root.parentNode) built.root.parentNode.removeChild(built.root);
       return blobToBase64(blob).then(function (b64) {
         return {
           blob: blob, base64: b64, previewUrl: jpeg, sizeBytes: blob.size,

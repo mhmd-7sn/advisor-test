@@ -27,9 +27,10 @@ var CONFIG = {
   TIME_GRACE_MINUTES: 5,             // tolerance for slow networks
   ENFORCE_TIME_LIMIT: true,          // reject submissions that took longer than limit + grace
   LOGO_URL: 'https://exam.the-wealth-coach.com/assets/img/rafaah-logo-256.png',                      // optional: full https URL of the hosted logo, e.g.
-                                     // https://exam.rafaah.ai/assets/img/rafaah-logo-256.png
+                                     // e.g. https://exam.the-wealth-coach.com/assets/img/rafaah-logo-256.png
   MAX_PDF_BYTES: 4 * 1024 * 1024,    // safety cap for the certificate attachment
-  DEDUPE_SECONDS: 6 * 60 * 60        // a re-sent submission (same certificate ID) is not emailed twice
+  DEDUPE_SECONDS: 6 * 60 * 60,      // a re-sent submission (same certificate ID) is not emailed twice
+  CERT_RESEND_SECONDS: 6 * 60 * 60  // how long the results page can still send a missing certificate
 };
 // =====================================================================================
 
@@ -61,7 +62,9 @@ function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents;
     var payload = JSON.parse(raw || '');
-    result = handleSubmission_(payload, gasEnv_());
+    result = (payload && payload.action === 'resendCertificate')
+      ? handleResendCertificate_(payload, gasEnv_())
+      : handleSubmission_(payload, gasEnv_());
   } catch (err) {
     result = { ok: false, error: 'bad_request', message: 'تعذّرت قراءة البيانات المرسلة. يُرجى المحاولة مرة أخرى.' };
   }
@@ -133,10 +136,10 @@ function handleSubmission_(payload, env) {
       certificateAttached: false
     };
 
-    var pdfBlob = null;
+    var pdfBlob = null, pdfIssue = s.pdfIssue || '';
     if (result.passed && s.pdfBase64) {
       try { pdfBlob = env.makePdfBlob(s.pdfBase64, certificateFileName_(s.firstName, s.lastName)); }
-      catch (pe) { pdfBlob = null; }
+      catch (pe) { pdfBlob = null; pdfIssue = 'decode_failed: ' + pe; }
     }
 
     var mail = buildEmail_(s, result, {
@@ -169,6 +172,30 @@ function handleSubmission_(payload, env) {
 
     if (response.emailSent && env.cachePut) {
       try { env.cachePut(cacheKey, JSON.stringify(response), CONFIG.DEDUPE_SECONDS); } catch (ce) { /* ignore */ }
+    }
+
+    // Passed but no certificate attached: remember the pass for a few hours so the results page can
+    // send the certificate later (action "resendCertificate"), and alert the owner by email.
+    if (result.passed && !pdfBlob) {
+      response.certificatePending = true;
+      if (env.cachePut) {
+        try {
+          env.cachePut(CERT_PENDING_PREFIX_ + s.certificateId, JSON.stringify({
+            email: s.email, firstName: s.firstName, lastName: s.lastName, score: result.score, sent: false
+          }), CONFIG.CERT_RESEND_SECONDS);
+        } catch (ce2) { /* ignore */ }
+      }
+      notifyOwnerMissingCertificate_(s, result, pdfIssue, env);
+    }
+
+    if (env.log) {
+      env.log(JSON.stringify({
+        event: 'submission', certificateId: s.certificateId, email: s.email,
+        name: s.firstName + ' ' + s.lastName, score: result.score, passed: result.passed,
+        emailSent: response.emailSent, certificateAttached: !!pdfBlob,
+        pdfIssue: result.passed && !pdfBlob ? (pdfIssue || 'unknown') : '',
+        clientCertError: s.client.certError, certBytes: s.client.certBytes, device: s.client.ua
+      }));
     }
     return response;
   } catch (err) {
@@ -225,16 +252,112 @@ function validatePayload_(p, nowMs) {
   var certificateId = String(p.certificateId || '');
   if (!CERT_ID_RE_.test(certificateId)) return bad('invalid_certificate_id', 'رقم الشهادة غير صالح.');
 
-  var pdf = String(p.certificatePdfBase64 || '').replace(/^data:application\/pdf;[^,]*,/, '').replace(/\s+/g, '');
-  if (pdf && (pdf.indexOf('JVBER') !== 0 || pdf.length * 0.75 > CONFIG.MAX_PDF_BYTES)) pdf = ''; // not a PDF / too large
+  var pdfCheck = cleanPdf_(p.certificatePdfBase64);
 
   return { ok: true, value: {
     firstName: firstName, lastName: lastName, email: email, answers: answers,
-    startedAt: startedAt, submittedAt: submittedAt, certificateId: certificateId, pdfBase64: pdf
+    startedAt: startedAt, submittedAt: submittedAt, certificateId: certificateId,
+    pdfBase64: pdfCheck.pdf, pdfIssue: pdfCheck.issue, client: cleanClient_(p.client)
   } };
 }
 
 // ------------------------------------------------------------------ grading
+/** Normalises the base64 PDF sent by the browser. Returns {pdf, issue}; pdf is '' when unusable. */
+function cleanPdf_(raw) {
+  var pdf = String(raw || '').replace(/^data:application\/pdf;[^,]*,/, '').replace(/\s+/g, '');
+  if (!pdf) return { pdf: '', issue: 'not_sent_by_browser' };
+  if (pdf.indexOf('JVBER') !== 0) return { pdf: '', issue: 'not_a_pdf' };
+  if (pdf.length * 0.75 > CONFIG.MAX_PDF_BYTES) return { pdf: '', issue: 'too_large (' + Math.round(pdf.length * 0.75 / 1024) + ' KB)' };
+  return { pdf: pdf, issue: '' };
+}
+
+/** Diagnostics the browser sends about certificate generation (all optional, truncated). */
+function cleanClient_(c) {
+  c = (c && typeof c === 'object') ? c : {};
+  return {
+    certError: String(c.certError || '').slice(0, 300),
+    ua: String(c.ua || '').slice(0, 220),
+    certBytes: Number(c.certBytes) || 0
+  };
+}
+
+var CERT_PENDING_PREFIX_ = 'rafaah_certpending_';
+
+/** Short email to the owner when a student passed but no certificate could be attached. */
+function notifyOwnerMissingCertificate_(s, result, pdfIssue, env) {
+  try {
+    if (!env.sendMail || !CONFIG.CC_EMAIL) return;
+    var quota = env.remainingQuota ? env.remainingQuota() : 99;
+    if (quota < 1) return;
+    var name = s.firstName + ' ' + s.lastName;
+    var lines = [
+      'A student passed the exam but the certificate could not be attached to the result email.',
+      '',
+      'Student: ' + name,
+      'Email: ' + s.email,
+      'Score: ' + result.score + ' / 100',
+      'Certificate ID: ' + s.certificateId,
+      'Server-side reason: ' + (pdfIssue || 'unknown'),
+      'Browser-side error: ' + (s.client.certError || '(none reported)'),
+      'Device: ' + (s.client.ua || '(unknown)'),
+      '',
+      'The results page will offer the student a "send my certificate" button for the next ' +
+        Math.round(CONFIG.CERT_RESEND_SECONDS / 3600) + ' hours. If you do not receive a confirmation, ' +
+        'create the certificate manually with the name and ID above and send it to the student.'
+    ];
+    env.sendMail({
+      to: CONFIG.CC_EMAIL,
+      name: CONFIG.SENDER_NAME,
+      subject: '[RAFAAH exam] Certificate missing for ' + name + ' (' + s.certificateId + ')',
+      body: lines.join('\n')
+    });
+  } catch (e) {
+    if (env.log) env.log('Owner alert failed for ' + s.certificateId + ': ' + e);
+  }
+}
+
+/** action = "resendCertificate": the results page sends the certificate PDF it generated after the
+ *  result email went out without one. Only works for a pass recorded in the last few hours, once. */
+function handleResendCertificate_(p, env) {
+  try {
+    var id = String((p && p.certificateId) || '');
+    if (!CERT_ID_RE_.test(id)) return { ok: false, error: 'invalid_certificate_id', message: 'رقم الشهادة غير صالح.' };
+    var key = CERT_PENDING_PREFIX_ + id;
+    var raw = env.cacheGet ? env.cacheGet(key) : null;
+    if (!raw) {
+      return { ok: false, error: 'not_found',
+               message: 'انتهت صلاحية طلب إرسال الشهادة. يُرجى الرد على رسالة النتيجة وسنرسل لك الشهادة، أو التواصل مع ' + CONFIG.CONTACT_EMAIL };
+    }
+    var rec = JSON.parse(raw);
+    if (rec.sent) return { ok: true, emailSent: true, duplicate: true };
+    var chk = cleanPdf_(p.certificatePdfBase64);
+    if (!chk.pdf) return { ok: false, error: 'bad_pdf', message: 'ملف الشهادة غير صالح. يُرجى المحاولة مرة أخرى.' };
+    var blob = env.makePdfBlob(chk.pdf, certificateFileName_(rec.firstName, rec.lastName));
+    var quota = env.remainingQuota ? env.remainingQuota() : 99;
+    if (quota < 2) throw new Error('Daily email quota exhausted');
+    var name = escapeHtml_(rec.firstName);
+    var html = '<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.8;color:#17251E">' +
+      '<p>مرحبًا ' + name + '،</p>' +
+      '<p>مرفق شهادة إتمام <b>برنامج رفاهـ للمستشار المالي</b> (RAFAAH Financial Coach Program).</p>' +
+      '<p>رقم الشهادة: <span dir="ltr">' + escapeHtml_(id) + '</span></p>' +
+      '<p>مع خالص التهنئة،<br>Mohammad Hassan · Training Director · RAFAAH.ai</p></div>';
+    env.sendMail({
+      to: rec.email, cc: CONFIG.CC_EMAIL, replyTo: CONFIG.REPLY_TO, name: CONFIG.SENDER_NAME,
+      subject: 'شهادتك: برنامج رفاهـ للمستشار المالي — ' + rec.firstName + ' ' + rec.lastName,
+      htmlBody: html,
+      body: 'مرفق شهادة إتمام برنامج رفاهـ للمستشار المالي. رقم الشهادة: ' + id,
+      attachments: [blob]
+    });
+    rec.sent = true;
+    try { env.cachePut(key, JSON.stringify(rec), CONFIG.CERT_RESEND_SECONDS); } catch (ce) { /* ignore */ }
+    if (env.log) env.log(JSON.stringify({ event: 'certificate_resent', certificateId: id, email: rec.email }));
+    return { ok: true, emailSent: true };
+  } catch (err) {
+    if (env && env.log) env.log('Resend failed: ' + (err && err.stack || err));
+    return { ok: false, error: 'server_error', message: 'تعذّر إرسال الشهادة. يُرجى المحاولة مرة أخرى أو التواصل مع ' + CONFIG.CONTACT_EMAIL };
+  }
+}
+
 function grade_(answers) {
   var EXAM = getExam_();
   var review = [], correct = 0;
@@ -292,7 +415,7 @@ function buildEmail_(s, result, opts) {
         'شهادة إتمام البرنامج مرفقة بهذه الرسالة بصيغة PDF، وهي صادرة باسم <bdi dir="ltr"><b>' + fullName + '</b></bdi>.<br>' +
         'رقم الشهادة: <bdi dir="ltr" style="font-family:Georgia,serif;letter-spacing:1px">' + escapeHtml_(s.certificateId) + '</bdi></p>'
       : '<p style="margin:18px 0 0;padding:14px 16px;background:' + C.paper + ';border-radius:8px;font-size:14px;line-height:1.9">' +
-        'تعذّر إرفاق الشهادة بهذه الرسالة. يُرجى الرد على هذا البريد وسنرسلها إليك. رقم الشهادة: <bdi dir="ltr">' + escapeHtml_(s.certificateId) + '</bdi></p>';
+        'لم نتمكن من إرفاق الشهادة بهذه الرسالة لأسباب تقنية، وتم إبلاغ فريق رفاهـ. ستصلك الشهادة في رسالة منفصلة، ويمكنك أيضًا الرد على هذا البريد. رقم الشهادة: <bdi dir="ltr">' + escapeHtml_(s.certificateId) + '</bdi></p>';
   } else {
     headline = 'حظًا أوفر يا <bdi>' + escapeHtml_(s.firstName) + '</bdi>، المحاولة القادمة أقرب';
     intro = 'شكرًا لك على أداء الاختبار النهائي لـ<b>برنامج رفاهـ للمستشار المالي</b>. لم تصل هذه المرة إلى درجة النجاح (' +
