@@ -4,7 +4,7 @@
  * (it looks like https://script.google.com/macros/s/AKfy..../exec).
  * ===================================================================== */
 window.RAFAAH_CONFIG = {
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxvL7_3kvpOD-QJ5wCRqKTSDMAtKdXtRFJ-KRmp7vpnkXMmKslxBdfdFGlEDXBcJ0E/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbyFjQoKRzXGhKg-QpQ1Sld4f7-aa-tJGTQ-5GgGsHDVzlMlJdtNA2V5oDYdUVFoEXqt/exec',
 
   // Display / timing settings. The pass mark and time limit are ENFORCED in Apps Script
   // (apps-script/Code.gs > CONFIG) - keep both files in sync if you change them.
